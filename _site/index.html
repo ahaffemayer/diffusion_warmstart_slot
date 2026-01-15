@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet"
+          href="https://pages-themes.github.io/cayman/assets/css/style.css"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Warm-Starting Collision-Free Model Predictive Control With Object-Centric Diffusion | Collision-Free Model Predictive Control with Diffusion Model Warm-Starting</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Warm-Starting Collision-Free Model Predictive Control With Object-Centric Diffusion" />
+<meta property="og:locale" content="en_US" />
+<link rel="canonical" href="http://localhost:4000/" />
+<meta property="og:url" content="http://localhost:4000/" />
+<meta property="og:site_name" content="Collision-Free Model Predictive Control with Diffusion Model Warm-Starting" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Warm-Starting Collision-Free Model Predictive Control With Object-Centric Diffusion" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","headline":"Warm-Starting Collision-Free Model Predictive Control With Object-Centric Diffusion","name":"Collision-Free Model Predictive Control with Diffusion Model Warm-Starting","url":"http://localhost:4000/"}</script>
+<!-- End Jekyll SEO tag -->
+</head>
+  <body><header class="page-header" role="banner">
+  <h1 class="project-name">Warm-Starting Collision-Free Model Predictive Control With Object-Centric Diffusion</h1>
+
+  
+  <p class="project-authors">
+    Arthur Haffemayer¹, Alexandre Chapin², Armand Jordana¹, Krzysztof Wojciechowski¹, Florent Lamiraux¹, Nicolas Mansard¹, Vladimir Petrik³
+
+  </p>
+  
+
+  
+  <p class="project-affiliations">
+    ¹ LAAS-CNRS, Université de Toulouse, CNRS, Toulouse, France<br> ⁴ Ecole Centrale de Lyon, LIRIS, France<br> ⁵ CIIRC, Czech Technical University in Prague, Czech Republic<br>
+
+  </p>
+  
+
+  <div class="button-row">
+    <a class="btn"
+       href="https://github.com/ahaffemayer/diffusion_warmstart_slot"
+       target="_blank" rel="noopener">
+      💻 Code
+    </a>
+    <a class="btn"
+       href="https://arxiv.org/pdf/2601.02873"
+       target="_blank" rel="noopener">
+      📄 Paper
+    </a>
+  </div>
+</header>
+
+<style>
+.project-authors {
+  margin-top: 6px;
+  font-size: 1.05rem;
+}
+
+.project-affiliations {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+</style>
+<main id="content" class="main-content" role="main">
+      <div style="max-width:720px; margin:16px auto;">
+  <video controls="" autoplay="" loop="" muted="" playsinline="" preload="metadata" style="width:100%; height:auto; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.15); background:#000;">
+    <source src="/static/RAL_2025.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+</div>
+
+<h1 id="abstract">Abstract</h1>
+
+<p>Acting in cluttered environments requires predicting and avoiding collisions while still achieving precise control. Conventional optimization-based controllers can enforce physical constraints, but they struggle to produce feasible solutions quickly when many obstacles are present. Diffusion models can generate diverse trajectories around obstacles, yet prior approaches lacked a general and efficient way to condition them on scene structure. In this paper, we show that combining diffusion-based warm-starting conditioned with a latent object-centric representation of the scene and with a collision-aware model predictive controller (MPC) yields reliable and efficient motion generation under strict time limits. Our approach conditions a diffusion transformer on the system state, task, and surroundings, using an object-centric slot attention mechanism to provide a compact obstacle representation suitable for control. The sampled trajectories are refined by an optimal control problem that enforces rigid-body dynamics and signed-distance collision constraints, producing feasible motions in real time. On benchmark tasks, this hybrid method achieved markedly higher success rates and lower latency than sampling-based planners or either component alone. Real-robot experiments with a torque-controlled Panda confirm reliable and safe execution with MPC.</p>
+
+<h1 id="method">Method</h1>
+
+<div style="text-align:center;">
+  <img src="static/overview.png" width="720" alt="Architecture diagram" style="border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.2);" />
+  <p style="font-size:14px; color:gray; margin-top:5px;">
+    Figure 1: Overview of our proposed architecture.
+  </p>
+</div>
+
+<p>Our pipeline first encodes the scene and task, using Slot-Attention features from a rendered view plus the current state and goal, to build a compact conditioning vector. A conditional diffusion model denoises a noise sequence into a full trajectory prior, giving a warm-start that is close to feasible. This trajectory initializes an MPC solver that enforces robot dynamics and hard collision constraints, refining the motion to be executable. The resulting controls are applied on the robot, feedback updates the state, and the loop repeats.</p>
+
+<h1 id="results">Results</h1>
+
+<p>The benchmark environments are divided into three difficulty levels based on the number and placement of obstacles. Level 1 features a nearly free workspace with only a single randomly placed obstacle, making motion planning relatively easy. Level 2 introduces moderate clutter by placing one obstacle on each shelf level, increasing the need for careful collision avoidance. Level 3 represents the most challenging setting, with up to two obstacles per shelf level, resulting in highly constrained, non-convex environments that require precise and robust planning strategies.</p>
+
+<div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 10px;">
+
+  <video autoplay="" loop="" muted="" playsinline="" width="320" style="border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+    <source src="static/scene_1.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <video autoplay="" loop="" muted="" playsinline="" width="320" style="border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+    <source src="static/scene_2.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <video autoplay="" loop="" muted="" playsinline="" width="320" style="border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+    <source src="static/scene_3.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+</div>
+
+<h2 id="comparison-of-the-different-conditioning-methods">Comparison of the different conditioning methods</h2>
+
+<div style="text-align:center;">
+  <img src="static/condition_comparison_no_col.png" width="720" alt="Conditioning comparison" style="border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.2);" />
+  <p style="font-size:14px; color:gray; margin-top:5px;">
+    Figure 2: Comparing the different conditioning methods.
+  </p>
+</div>
+
+<p>Among the conditioning options, Slot Attention works best overall, giving the highest success at low to mid compute budgets and fast inference thanks to its compact object centric tokens. Occupancy grids come close but are heavier to build and slower at runtime, which hurts when you need quick replans. C space encodings from key configurations help in simple scenes, but they generalize less and require precomputing collision labels. Pure image based conditioning performs worst, it saturates early and misses geometric detail needed for reliable collision avoidance.</p>
+
+<h2 id="motion-generation-methods-comparison">Motion generation methods comparison</h2>
+
+<div style="text-align:center;">
+  <img src="static/benchmark.drawio.png" width="720" alt="SOTA comparison" style="border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.2);" />
+  <p style="font-size:14px; color:gray; margin-top:5px;">
+    Figure 3: Comparing the different motion generation methods in different scenarios.
+  </p>
+</div>
+
+<p>Across all benchmark scenes, our diffusion-warm-started MPC achieves the highest success rates, 82 percent, 79 percent, and 83 percent, while also producing the lowest trajectory costs. Runtime remains below 72 ms, making it faster than PRESTO, cuRobo, and RRT-Connect, and far more reliable than MPD and a pure OCP solver, which fail in highly cluttered scenes. Overall, combining diffusion priors with OCP refinement yields the best trade-off between success, safety, and real-time performance.</p>
+
+<h2 id="experiments-on-a-real-robot">Experiments on a real robot.</h2>
+
+<p>The experiments were done on a Franka Emika Panda manipulator.</p>
+
+<h3 id="exploring-the-workspace">Exploring the workspace</h3>
+<div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 10px;">
+
+  <video autoplay="" loop="" muted="" playsinline="" width="320" style="border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+    <source src="static/demo1.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <video autoplay="" loop="" muted="" playsinline="" width="320" style="border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+    <source src="static/demo2.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <video autoplay="" loop="" muted="" playsinline="" width="320" style="border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+    <source src="static/demo3.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+</div>
+
+<h3 id="adapting-the-trajectory-to-avoid-collisions">Adapting the trajectory to avoid collisions</h3>
+
+<div style="display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-top: 10px;">
+
+  <video autoplay="" loop="" muted="" playsinline="" width="320" style="border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+    <source src="static/blurred_exp_1.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <video autoplay="" loop="" muted="" playsinline="" width="320" style="border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+    <source src="static/blurred_exp_3.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+  </div>
+
+<h2 id="citation">Citation</h2>
+
+<p>If you find this work useful, please cite:</p>
+
+<div class="language-bibtex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nc">@article</span><span class="p">{</span><span class="nl">haffemayer_warmstarting_2026</span><span class="p">,</span>
+  <span class="na">title</span>   <span class="p">=</span> <span class="s">{Warm-Starting Collision-Free Model Predictive Control With Object-Centric Diffusion}</span><span class="p">,</span>
+  <span class="na">author</span>  <span class="p">=</span> <span class="s">{Haffemayer, Arthur and Chapin, Alexandre and Jordana, Armand and
+             Wojciechowski, Krzysztof and Lamiraux, Florent and
+             Mansard, Nicolas and Petrik, Vladimir}</span><span class="p">,</span>
+  <span class="na">journal</span> <span class="p">=</span> <span class="s">{IEEE Robotics and Automation Letters}</span><span class="p">,</span>
+  <span class="na">year</span>    <span class="p">=</span> <span class="s">{2026}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+    </main>
+  </body>
+</html>

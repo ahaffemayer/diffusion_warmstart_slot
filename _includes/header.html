@@ -1,0 +1,40 @@
+<header class="page-header" role="banner">
+  <h1 class="project-name">{{ page.title | default: site.title }}</h1>
+
+  {% if site.authors %}
+  <p class="project-authors">
+    {{ site.authors }}
+  </p>
+  {% endif %}
+
+  {% if site.affiliations %}
+  <p class="project-affiliations">
+    {{ site.affiliations }}
+  </p>
+  {% endif %}
+
+  <div class="button-row">
+    <a class="btn"
+       href="https://github.com/ahaffemayer/diffusion_warmstart_slot"
+       target="_blank" rel="noopener">
+      💻 Code
+    </a>
+    <a class="btn"
+       href="https://arxiv.org/pdf/2601.02873"
+       target="_blank" rel="noopener">
+      📄 Paper
+    </a>
+  </div>
+</header>
+
+<style>
+.project-authors {
+  margin-top: 6px;
+  font-size: 1.05rem;
+}
+
+.project-affiliations {
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+</style>

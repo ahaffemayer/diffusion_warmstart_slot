@@ -1,0 +1,20 @@
+title: "Collision-Free Model Predictive Control with Diffusion Model Warm-Starting"
+authors: >
+  Arthur Haffemayer¹, Alexandre Chapin², Armand Jordana¹,
+  Krzysztof Wojciechowski¹, Florent Lamiraux¹,
+  Nicolas Mansard¹, Vladimir Petrik³
+
+affiliations: >
+  ¹ LAAS-CNRS, Université de Toulouse, CNRS, Toulouse, France<br>
+  ⁴ Ecole Centrale de Lyon, LIRIS, France<br>
+  ⁵ CIIRC, Czech Technical University in Prague, Czech Republic<br>
+
+
+remote_theme: pages-themes/cayman@v0.2.0
+plugins:
+  - jekyll-remote-theme
+
+# hide the default “View on GitHub / Download” buttons
+show_downloads: false
+github:
+  is_project_page: true

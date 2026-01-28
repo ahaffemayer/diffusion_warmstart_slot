@@ -206,6 +206,6 @@ marimo/_static/
 marimo/_lsp/
 __marimo__/
 
-# Ressources
-ressources/
-training_ressources/
+# Resources
+resources/
+training_resources/

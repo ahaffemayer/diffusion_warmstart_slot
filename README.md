@@ -54,7 +54,7 @@ docker run -p 7000:7000 --rm -it diffusion_warmstart_slot
 Download the example resources needed to run the demo:
 
 ```bash
-curl -L "https://osf.io/download/jyvfa/?view_only=92190681e4134f6798f1105ff63f7b56" -o resources.zip
+ curl -L "https://osf.io/5wmkg/download?view_only=92190681e4134f6798f1105ff63f7b56" -o resources.zip 
 unzip resources.zip
 ```
 
@@ -69,11 +69,9 @@ This includes:
 For retraining models with our dataset:
 
 ```bash
-curl -L "https://osf.io/download/jyvfa/?view_only=92190681e4134f6798f1105ff63f7b56" -o training_resources.zip
+curl -L "https://osf.io/ezv78/download?view_only=92190681e4134f6798f1105ff63f7b56" -o training_resources.zip
 unzip training_resources.zip
 ```
-
-**Note:** The training data download URL appears to be the same as resources. Please verify the correct link.
 
 ## 🚀 Quick Start
 

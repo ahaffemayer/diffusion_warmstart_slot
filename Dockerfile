@@ -9,8 +9,8 @@ RUN apt update \
  && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-ADD ressources.zip /app
-RUN unzip ressources.zip
+ADD resources.zip /app
+RUN unzip resources.zip
 
 ADD . /app
 RUN uv sync --locked \

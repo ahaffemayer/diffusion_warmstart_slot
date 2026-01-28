@@ -1,0 +1,6 @@
+data:
+  data_dir: /resources/shelf_example
+  slot_attention_model_dir: resources/shelf_example/slot_attention/model_slot_attention/slot_attention_shelf.ckpt
+trainer:
+  max_epochs: 1
+  default_root_dir: /home/arthur/Desktop/Code/slot_attention_diffusion/resources/shelf_example/slot_attention/diffusion/

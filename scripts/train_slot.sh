@@ -1,0 +1,1 @@
+python ../src/diffusion_warmstart_slot/slot_attention/train.py

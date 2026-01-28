@@ -1,0 +1,1 @@
+python ../src/diffusion_warmstart_slot/diffusion_transformer/trainings/slot_attention/fit.py fit --config config/diffusion_params.yml

@@ -9,7 +9,7 @@ import random
 # Set device
 device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
 # Load dataset
-ressource_dir = Path(__file__).parent.parent.parent.parent / 'ressources' / 'shelf_example'
+ressource_dir = Path(__file__).parent.parent.parent.parent / 'resources' / 'shelf_example'
 image_dir = ressource_dir / 'generated_scenes' / 'shelf_for_training_slot_attention'
 dataset = PARTNET(split='train', image_dir=image_dir)  # Should return (B, C, H, W)
 # img_index = random.randint(0, len(dataset) - 1)

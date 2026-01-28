@@ -38,7 +38,7 @@ resolution = (128, 128)
 # -----------------------------------
 # Dataset
 # -----------------------------------
-image_dir = Path(__file__).parent.parent.parent.parent / 'ressources' / 'panda_slot_attention_example' / 'generated_scenes' / 'shelf'
+image_dir = Path(__file__).parent.parent.parent.parent / 'resources' / 'panda_slot_attention_example' / 'generated_scenes' / 'shelf'
 train_set = PARTNET('train', image_dir=image_dir)  # Should return (B, C, H, W)
 train_loader = torch.utils.data.DataLoader(
     train_set,

@@ -177,7 +177,7 @@ class TrajectoryVisualizer:
 
 def setup_paths() -> dict:
     """Setup file paths for data, config, and checkpoints."""
-    data_dir = Path(__file__).parent.parent / "ressources" / "shelf_example"
+    data_dir = Path(__file__).parent.parent / "resources" / "shelf_example"
     
     return {
         "data_dir": data_dir,
